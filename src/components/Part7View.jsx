@@ -12,6 +12,8 @@ export default function Part7View({
   const [mobileTab, setMobileTab] = useState('both');
   const [activeSectionId, setActiveSectionId] = useState('all');
 
+  const lastSecId = partData.sections[partData.sections.length - 1]?.id || 'D';
+
   // Format sections for ReadingPassage
   const formattedParagraphs = partData.sections
     .filter(sec => activeSectionId === 'all' || sec.id === activeSectionId)
@@ -28,7 +30,7 @@ export default function Part7View({
           }`}
         >
           <BookOpen className="w-3.5 h-3.5" />
-          Textos A–D y Resaltador
+          Textos A–{lastSecId} y Resaltador
         </button>
         <button
           onClick={() => setMobileTab('questions')}
@@ -58,7 +60,7 @@ export default function Part7View({
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Todos (A–D)
+              Todos (A–{lastSecId})
             </button>
             {partData.sections.map((sec) => (
               <button

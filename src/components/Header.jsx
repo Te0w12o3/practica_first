@@ -67,12 +67,22 @@ export default function Header({
           <select
             value={currentExamId}
             onChange={(e) => onSelectExam(e.target.value)}
-            className="text-xs sm:text-sm bg-[#08384D] border border-sky-500/30 text-sky-100 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400 font-medium"
+            className="text-xs sm:text-sm bg-[#08384D] border border-sky-500/30 text-sky-100 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400 font-medium max-w-[240px] sm:max-w-[340px] truncate"
           >
-            {exams.map(ex => (
-              <option key={ex.id} value={ex.id} className="bg-slate-900 text-white">
-                {ex.title}
-              </option>
+            {Object.entries(
+              exams.reduce((acc, ex) => {
+                const grp = ex.group || 'Exámenes';
+                (acc[grp] = acc[grp] || []).push(ex);
+                return acc;
+              }, {})
+            ).map(([groupName, groupExams]) => (
+              <optgroup key={groupName} label={groupName} className="bg-slate-900 text-sky-300 font-semibold">
+                {groupExams.map(ex => (
+                  <option key={ex.id} value={ex.id} className="bg-slate-900 text-white">
+                    {ex.title}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>

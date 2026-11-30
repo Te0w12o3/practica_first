@@ -224,7 +224,11 @@ export function calculateExamScore(exam, userAnswers) {
   const p4Details = {};
   exam.part4.questions.forEach(q => {
     const userVal = userAnswers[q.number] || '';
-    const evalRes = evaluatePart4Item(userVal, q.correctAnswer, q.acceptedAlternatives || []);
+    const evalRes = evaluatePart4Item(
+      userVal,
+      q.correctAnswer,
+      [...(q.splitParts || []), ...(q.acceptedAlternatives || [])]
+    );
     p4Score += evalRes.score;
     p4Details[q.number] = {
       userAnswer: userVal,

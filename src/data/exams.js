@@ -1,9 +1,26 @@
 // Authentic Cambridge English: B2 First (FCE)
-// Reading and Use of English Official Sample Exam Sets
+// Reading and Use of English Official Sample & PDF 2026 Exam Sets
+import { pdfTest01 } from './tests/pdfTest01.js';
+import { pdfTest02 } from './tests/pdfTest02.js';
+import { pdfTest03 } from './tests/pdfTest03.js';
+import { pdfTest04 } from './tests/pdfTest04.js';
+import { pdfTest05 } from './tests/pdfTest05.js';
+import { pdfTest06 } from './tests/pdfTest06.js';
+import { pdfTest07 } from './tests/pdfTest07.js';
+import { pdfTest08 } from './tests/pdfTest08.js';
+import { pdfTest09 } from './tests/pdfTest09.js';
+import { pdfTest10 } from './tests/pdfTest10.js';
+import { pdfTest11 } from './tests/pdfTest11.js';
+import { pdfTest12 } from './tests/pdfTest12.js';
+import { pdfTest13 } from './tests/pdfTest13.js';
+import { pdfTest14 } from './tests/pdfTest14.js';
+import { pdfTest15 } from './tests/pdfTest15.js';
+import { pdfTest16 } from './tests/pdfTest16.js';
 
 export const EXAMS = [
   {
     id: 'fce-sample-1',
+    group: 'Modelos Oficiales Base',
     title: 'Cambridge B2 First - Official Sample Test 1',
     subtitle: 'Reading and Use of English (Parts 1–7) • 52 Questions',
     description: 'Official Cambridge English Assessment practice examination featuring Chauvet Cave Art, Swimming with seals, Brain Games, Chloe Kelling career profile, Women\'s boxing, and Australian solo travel.',
@@ -574,6 +591,7 @@ export const EXAMS = [
   },
   {
     id: 'fce-sample-2',
+    group: 'Modelos Oficiales Base',
     title: 'Cambridge B2 First - Official Sample Test 2',
     subtitle: 'Reading and Use of English (Parts 1–7) • 52 Questions',
     description: 'Complete official Cambridge practice model featuring Whale Watching, History of the Pencil, Olive Oil production, Sentence Transformations, Deep-sea Marine Biology, The Secret World of Sleep, and Working Holidays.',
@@ -1144,5 +1162,21 @@ export const EXAMS = [
         }
       ]
     }
-  }
+  },
+  pdfTest01,
+  pdfTest02,
+  pdfTest03,
+  pdfTest04,
+  pdfTest05,
+  pdfTest06,
+  pdfTest07,
+  pdfTest08,
+  pdfTest09,
+  pdfTest10,
+  pdfTest11,
+  pdfTest12,
+  pdfTest13,
+  pdfTest14,
+  pdfTest15,
+  pdfTest16
 ];
